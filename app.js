@@ -26,6 +26,17 @@ const fieldOrder = {
   small: ['produce', 'unit', 'title', 'now', 'country', 'code'],
 };
 
+const typeDescriptions = {
+  was: 'Previous price only',
+  save: 'Current price, previous price, and savings',
+  clearance: 'Percentage discount',
+  produceWas: 'Previous produce price per pound',
+  produceLb: 'Produce savings by weight',
+  produceEach: 'Produce savings per item',
+  full: 'One large sign per sheet',
+  small: 'Up to four signs per sheet',
+};
+
 const isChecked = value => value === true || value === 'on';
 const produceFields = ['unit', 'country'];
 const activeFields = (signType, values) => fieldOrder[signType].filter(name =>
@@ -187,6 +198,7 @@ function renderFields(sign) {
   }
   updateProduceFields();
   $('builder-title').textContent = types[type];
+  $('builder-description').textContent = typeDescriptions[type];
   $('add-label').textContent = editing === null ? 'Add sign' : 'Save sign';
   $('add-icon').textContent = editing === null ? '+' : '✓';
   $('cancel-edit').hidden = editing === null;
@@ -209,14 +221,22 @@ function openType(nextType, editIndex = null) {
   $('builder').hidden = false;
   renderFields(editIndex === null ? null : pages[editIndex]);
   renderPages();
+  syncHeader();
+  $('builder-title').focus({preventScroll: true});
+  window.scrollTo(0, 0);
 }
 
 function goHome() {
   $('builder').hidden = true;
   $('picker').hidden = false;
-  $('resume').hidden = !pages.length;
-  $('resume').textContent = 'View ' + signCount(pages.length) + ' saved';
-  $('sign-types').querySelector('button')?.focus();
+  syncHeader();
+  $('picker-title').focus({preventScroll: true});
+  window.scrollTo(0, 0);
+}
+
+function syncHeader() {
+  $('resume').hidden = !pages.length || $('picker').hidden;
+  $('resume').textContent = signCount(pages.length) + ' saved';
 }
 
 function focusFirst() {
@@ -334,7 +354,10 @@ function updatePreview() {
   $('preview-status').textContent = draftSign
     ? (editing === null ? 'New sign' : 'Editing sign')
     : (sheetIndex >= 0 ? 'Sheet ' + (sheetIndex + 1) : 'Example');
-  $('preview-caption').textContent = signCount(pages.length) + ' added · ' + sheetCount(buildSheets(pages).length);
+  $('preview-caption').textContent = 'A4 landscape · 297 × 210 mm';
+  $('download-summary').textContent = batch.length
+    ? signCount(batch.length) + ' · ' + sheetCount(sheets.length)
+    : 'No signs added';
   $('pager').hidden = sheets.length < 2 || sheetIndex < 0 || draft;
   $('previous').disabled = sheetIndex <= 0;
   $('next').disabled = sheetIndex >= sheets.length - 1;
@@ -359,7 +382,13 @@ for (const [value, name] of Object.entries(types)) {
   const label = document.createElement('span');
   label.className = 'type-name';
   label.textContent = name;
-  button.append(label);
+  const info = document.createElement('span');
+  info.className = 'type-info';
+  const description = document.createElement('span');
+  description.className = 'type-description';
+  description.textContent = typeDescriptions[value];
+  info.append(label, description);
+  button.append(info);
   button.addEventListener('click', () => {
     selected = -1;
     openType(value);
@@ -371,6 +400,8 @@ $('resume').addEventListener('click', () => {
   openType(pages[selected]?.type || 'was');
 });
 $('change-type').addEventListener('click', goHome);
+$('another-type').addEventListener('click', goHome);
+$('home').addEventListener('click', goHome);
 $('price-form').addEventListener('submit', event => {
   event.preventDefault();
   if (commit()) focusFirst();
@@ -423,5 +454,4 @@ $('download').addEventListener('click', () => {
     tell('The PDF could not be created. Please try again.');
   }
 });
-$('resume').hidden = !pages.length;
-$('resume').textContent = 'View ' + signCount(pages.length) + ' saved';
+syncHeader();
