@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f3f6f9">
+  <meta name="description" content="Create eight types of price signs and download them together as an A4 landscape PDF.">
+  <title>Print Price</title>
+  <link rel="icon" href="print-price-icon.webp" type="image/webp">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="brand" id="home" type="button" aria-label="Print Price home">
+        <img src="print-price-icon.webp" alt="" width="38" height="38">
+        <span>Print Price</span>
+      </button>
+      <button id="resume" class="secondary" hidden type="button"></button>
+    </div>
+  </header>
+  <main>
+    <section id="picker" aria-labelledby="picker-title">
+      <div class="intro picker-intro">
+        <div>
+          <h1 id="picker-title" tabindex="-1">Choose a sign type</h1>
+          <p>Pick a layout, add your prices, and download a print-ready PDF.</p>
+        </div>
+        <span class="paper-badge">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10m-10 4h6"/></svg>
+          A4 landscape
+        </span>
+      </div>
+      <div id="sign-types" class="sign-types"></div>
+    </section>
+    <section id="builder" hidden aria-labelledby="builder-title">
+      <button id="change-type" class="back-button" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6-6 6 6 6M4 12h16"/></svg>
+        All sign types
+      </button>
+      <div class="intro builder-intro">
+        <h1 id="builder-title" tabindex="-1"></h1>
+        <p id="builder-description"></p>
+      </div>
+      <div class="workspace">
+        <section class="panel editor" aria-labelledby="details-title">
+          <div class="panel-heading"><h2 id="details-title">Sign details</h2></div>
+          <form id="price-form" novalidate>
+            <div id="fields"></div>
+            <p id="conversion" class="conversion" hidden></p>
+            <p id="price-error" class="field-error" role="alert" hidden></p>
+            <div class="form-buttons">
+              <button class="primary" id="add-page" type="submit"><span id="add-icon" aria-hidden="true">+</span><span id="add-label">Add sign</span></button>
+              <button id="cancel-edit" class="secondary" type="button" hidden>Cancel</button>
+            </div>
+          </form>
+        </section>
+        <section class="panel preview-panel" aria-labelledby="preview-title">
+          <div class="panel-heading"><h2 id="preview-title">Preview</h2><span id="preview-status">Example</span></div>
+          <div class="paper-stage"><div id="sign-preview" class="paper"></div></div>
+          <div class="preview-footer">
+            <span id="preview-caption">A4 landscape</span>
+            <div class="pager" hidden id="pager">
+              <button id="previous" type="button" aria-label="Previous sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg></button>
+              <span id="page-position"></span>
+              <button id="next" type="button" aria-label="Next sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 7 5 5-5 5"/></svg></button>
+            </div>
+          </div>
+        </section>
+        <section class="panel queue" aria-labelledby="queue-title">
+          <div class="panel-heading">
+            <h2 id="queue-title">Print batch <span id="page-count">0</span></h2>
+            <button class="text-button" id="clear-all" type="button" hidden>Clear all</button>
+          </div>
+          <p id="pages-empty" class="empty-state">Add signs to build your PDF.</p>
+          <ol id="page-list" aria-label="Added signs"></ol>
+          <div class="queue-footer"><button class="text-button" id="another-type" type="button">Add a different sign type</button></div>
+        </section>
+      </div>
+      <div class="download-area">
+        <div class="export-details">
+          <strong id="download-summary" role="status">No signs added</strong>
+          <span>Print on A4 at 100% / Actual size.</span>
+        </div>
+        <button id="download" class="download" type="button" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v5h14v-5"/></svg>
+          <span>Download PDF</span>
+        </button>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript>This app needs JavaScript to create your signs and PDF.</noscript>
+</body>
+</html>
