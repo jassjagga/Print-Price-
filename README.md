@@ -1,7 +1,5 @@
-# Print Price for GitHub Pages
+# Print Price
 
-Extract this ZIP into the folder your repository currently publishes through GitHub Pages. Put the files next to the existing index.html and replace matching files. Commit to your publishing branch.
+Extract the ZIP and upload its contents to the root of your GitHub Pages repository. Replace the matching files on the branch already used for Pages. For a new deployment, open Settings → Pages and publish from main and /(root).
 
-After deployment, open your GitHub Pages address in Chrome on Android. Choose Install and create shortcut, then Install if available. Chrome's Create shortcut option opens the site in Chrome and is useful if installation is unavailable on a managed phone.
-
-The app uses the same browser storage key as before. Keep the same GitHub Pages address and Chrome profile to access saved signs.
+This release refreshes the interface and retains all eight formats and saved signs on the same site address. Print on A4 landscape at 100% / Actual size. No build step is required.
